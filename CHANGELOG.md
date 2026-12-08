@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Smaller firmware: the list is sorted with a small sort of its own instead of std::stable_sort, which saves a few KB
+  of flash, so the plugin fits better on 4 MB screens (CYD).
+
 ## 1.2.0
 - The editor draws the tile from the chosen sensor: the first station and its diesel price, instead of a
   placeholder.

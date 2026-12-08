@@ -9,6 +9,16 @@
 
 namespace esphome::tankerkoenig {
 
+// Sorts a few items, keeping the order of equal ones: an insertion sort, much smaller in flash than std::stable_sort.
+template<typename T, typename Less> static void sort_stable(T *items, int count, Less less) {
+  for (int i = 1; i < count; ++i) {
+    T item = items[i];
+    int j = i;
+    for (; j > 0 && less(item, items[j - 1]); --j) items[j] = items[j - 1];
+    items[j] = item;
+  }
+}
+
 using tessera::Font;
 using tessera::Tone;
 namespace ui = tessera::ui;
@@ -151,7 +161,7 @@ class PricesTile : public tessera::Tile {
     }
     if (sort_ >= 0) {
       const int f = sort_;
-      std::stable_sort(out, out + n, [f](const Station *a, const Station *b) {
+      sort_stable(out, n, [f](const Station *a, const Station *b) {
         const bool ha = a->price[f] > 0 && a->state == Station::OPEN, hb = b->price[f] > 0 && b->state == Station::OPEN;
         if (ha != hb) return ha;
         return ha && a->price[f] < b->price[f];
