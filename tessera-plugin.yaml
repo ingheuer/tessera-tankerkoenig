@@ -31,7 +31,7 @@ tiles:
     sizes: { min: 1x1, max: 4x4 }
     # Up to six rows of eight labels, a header of four, the single view (four labels, an arrow, three fuel rows of
     # four), and ten stations of fixed fields.
-    memory: 11200
+    memory: 12000
     # The template sensor of the README: lists of the stations' names, addresses, open state and prices, in the order
     # of its device list. Only sensors with these lists are offered in the inspector.
     domains: [sensor]
