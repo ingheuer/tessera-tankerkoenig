@@ -15,7 +15,7 @@ static constexpr int FUELS = 3;
 inline const char *const FUEL_KEYS[FUELS] = {"e5", "e10", "diesel"};
 
 static constexpr int MAX_STATIONS = 10;  // the option's `multiple`
-static constexpr int MAX_ROWS = 6;       // rows the list view makes at most (memory in the manifest)
+static constexpr int MAX_ROWS = 10;       // rows the list view makes at most (memory in the manifest)
 
 // One station of the template sensor's lists, and its last prices.
 struct Station {
